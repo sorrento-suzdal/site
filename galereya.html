@@ -7,12 +7,12 @@
     <link rel="preload" href="ProggyVector-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-page="galereya">
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <img src="photos/лого.png" alt="Конный двор «Сорренто» логотип" />
-          <span class="logo-text">Конный двор «Сорренто»</span>
+          <img src="photos/лого.png" alt="Конный двор «Сорренто» логотип" data-image="site.logo" />
+          <span class="logo-text" data-content="site.name">Конный двор «Сорренто»</span>
         </a>
         <nav class="main-nav" aria-label="Основная навигация">
           <button class="nav-toggle" type="button" aria-label="Открыть меню">
@@ -34,8 +34,8 @@
       <section class="section section-alt" aria-labelledby="gallery-title">
         <div class="container">
           <header class="section-header">
-            <p class="eyebrow">Наши моменты</p>
-            <h1 id="gallery-title">Галерея</h1>
+            <p class="eyebrow" data-content="pages.galereya.eyebrow">Наши моменты</p>
+            <h1 id="gallery-title" data-content="pages.galereya.title">Галерея</h1>
           </header>
 
           <div class="gallery-container" id="gallery-container">
@@ -63,14 +63,14 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© Конный двор «Сорренто», Суздаль.</p>
+        <p data-content="site.footer">© Конный двор «Сорренто», Суздаль.</p>
       </div>
     </footer>
 
     <script src="script.js"></script>
     <script>
-      // Список фотографий из папки галерея
-      const galleryPhotos = [
+      // Fallback list of gallery photos (overridden by content.json when loaded)
+      let galleryPhotos = [
         'photos/галерея/photo_1_2026-01-24_17-37-34.jpg',
         'photos/галерея/photo_2_2026-01-24_17-37-34.jpg',
         'photos/галерея/photo_3_2026-01-24_17-37-34.jpg',
@@ -111,10 +111,15 @@
         'photos/галерея/photo_38_2026-01-24_17-37-34.jpg'
       ];
 
-      // Инициализация галереи
-      function initGallery() {
+      // Инициализация галереи (supports re-rendering from content.json)
+      function initGallery(photosOverride) {
         const container = document.getElementById('gallery-container');
         if (!container) return;
+
+        if (Array.isArray(photosOverride) && photosOverride.length) {
+          galleryPhotos = photosOverride.slice();
+        }
+        container.innerHTML = '';
 
         // Создаем элементы для каждой фотографии
         galleryPhotos.forEach((photoPath, index) => {
@@ -237,6 +242,8 @@
         if (prevBtn) prevBtn.style.display = 'flex';
         if (nextBtn) nextBtn.style.display = 'flex';
       }
+
+      window.renderGalleryPhotos = initGallery;
 
       // Инициализация при загрузке страницы
       document.addEventListener('DOMContentLoaded', () => {

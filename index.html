@@ -7,12 +7,12 @@
   <link rel="preload" href="ProggyVector-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="index">
   <header class="site-header">
     <div class="container header-inner">
       <a href="#hero" class="logo">
-        <img src="photos/лого.png" alt="Конный двор «Сорренто» логотип" />
-        <span class="logo-text">Конный двор «Сорренто»</span>
+        <img src="photos/лого.png" alt="Конный двор «Сорренто» логотип" data-image="site.logo" />
+        <span class="logo-text" data-content="site.name">Конный двор «Сорренто»</span>
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
         <button class="nav-toggle" type="button" aria-label="Открыть меню">
@@ -34,7 +34,7 @@
     <!-- Hero -->
     <section id="hero" class="section hero" aria-labelledby="hero-title">
       <div class="hero-media">
-        <div class="slider" data-slider>
+        <div class="slider" data-slider id="hero-slider">
           <div class="slider-track">
             <div class="slide is-active">
               <img src="photos/главное.png" alt="Конные прогулки в Суздале" />
@@ -49,16 +49,16 @@
         </div>
       </div>
       <div class="container hero-content">
-        <p class="eyebrow">Суздаль • Конные прогулки и фотосессии</p>
-        <h1 id="hero-title">
+        <p class="eyebrow" data-content="pages.index.eyebrow">Суздаль • Конные прогулки и фотосессии</p>
+        <h1 id="hero-title" data-content="pages.index.title">
           Конный двор «Сорренто»: откройте мир конной романтики!
         </h1>
-        <p class="hero-subtitle">
+        <p class="hero-subtitle" data-content="pages.index.subtitle">
           Хотите покататься и побывать в гостях у лошадок? Тогда вам к нам!
         </p>
         <div class="hero-actions">
-          <a href="tel:+79042533323" class="btn btn-primary">Позвонить</a>
-          <a href="#contacts" class="btn btn-ghost">Контакты и адрес</a>
+          <a href="tel:+79042533323" class="btn btn-primary" data-content="pages.index.callButtonText" id="hero-call-btn">Позвонить</a>
+          <a href="#contacts" class="btn btn-ghost" data-content="pages.index.contactsButtonText">Контакты и адрес</a>
         </div>
       </div>
     </section>
@@ -67,10 +67,10 @@
     <section class="section section-alt" aria-labelledby="sections-title">
       <div class="container">
         <header class="section-header">
-          <p class="eyebrow">Разделы</p>
-          <h2 id="sections-title">На сайте</h2>
+          <p class="eyebrow" data-content="pages.index.sectionsEyebrow">Разделы</p>
+          <h2 id="sections-title" data-content="pages.index.sectionsTitle">На сайте</h2>
         </header>
-        <div class="grid services-grid">
+        <div class="grid services-grid" id="index-sections-grid">
           <article class="card">
             <h3>Наши преимущества</h3>
             <p class="card-text">Коротко о том, почему гости выбирают нас.</p>
@@ -87,7 +87,7 @@
             <a href="loshadi.html" class="btn btn-primary">Открыть</a>
           </article>
         </div>
-        <div class="services-carousel" data-carousel>
+        <div class="services-carousel" data-carousel id="index-sections-carousel">
           <div class="carousel-track">
             <article class="card carousel-slide">
               <h3>Наши преимущества</h3>
@@ -120,16 +120,16 @@
     <section id="contacts" class="section" aria-labelledby="contacts-title">
       <div class="container">
         <header class="section-header">
-          <p class="eyebrow">Как нас найти</p>
-          <h2 id="contacts-title">Контакты и адрес</h2>
+          <p class="eyebrow" data-content="pages.index.contactsEyebrow">Как нас найти</p>
+          <h2 id="contacts-title" data-content="pages.index.contactsTitle">Контакты и адрес</h2>
         </header>
         <div class="contacts-layout">
           <div class="contacts-info">
             <div class="contacts-block contacts-address">
               <h3>Адрес</h3>
-              <p>г. Суздаль, ул. Садовая, д. 5</p>
+              <p data-content="pages.index.address">г. Суздаль, ул. Садовая, д. 5</p>
             </div>
-            <div class="contacts-block contacts-people">
+            <div class="contacts-block contacts-people" id="contacts-people">
               <div>
                 <h3>Прогулки на карете и санях</h3>
                 <p class="contact-name">Марина</p>
@@ -173,7 +173,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© Конный двор «Сорренто», Суздаль.</p>
+      <p data-content="site.footer">© Конный двор «Сорренто», Суздаль.</p>
     </div>
   </footer>
 

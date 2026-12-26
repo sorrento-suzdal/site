@@ -1,0 +1,16 @@
+# Local agent rules and workspace state
+GEMINI.md
+AGENTS.md
+.agents/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+
+# Logs
+*.log
